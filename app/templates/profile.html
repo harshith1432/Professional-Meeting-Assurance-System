@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}User Profile - CommitSync{% endblock %}
+
+{% block content %}
+<div class="animate-fade-in">
+    <div class="top-bar">
+        <div>
+            <h1 style="font-weight: 800; font-size: 1.8rem;">Profile Settings</h1>
+            <p style="color: var(--text-muted);">Manage your account information</p>
+        </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 2rem;">
+        <div class="glass card" style="text-align: center;">
+            <div style="width: 120px; height: 120px; background: var(--primary-color); border-radius: 50%; margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; color: white;">
+                <i data-feather="user" style="width: 60px; height: 60px;"></i>
+            </div>
+            <h2 style="font-weight: 700; margin-bottom: 0.5rem;">{{ current_user.username }}</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">{{ current_user.role.name }}</p>
+            <div style="background: rgba(79, 70, 229, 0.1); color: var(--primary-color); padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.85rem; display: inline-block;">
+                Account Active
+            </div>
+        </div>
+
+        <div class="glass card">
+            <h3 style="margin-bottom: 1.5rem; font-weight: 700;">Account Details</h3>
+            <form>
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.9rem;">Full Name</label>
+                    <input type="text" value="{{ current_user.username }}" readOnly 
+                        style="width: 100%; padding: 0.8rem; border-radius: 10px; border: 1px solid #e2e8f0; background: #f8fafc; outline: none;">
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.9rem;">Email Address</label>
+                    <input type="email" value="{{ current_user.email }}" readOnly 
+                        style="width: 100%; padding: 0.8rem; border-radius: 10px; border: 1px solid #e2e8f0; background: #f8fafc; outline: none;">
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.9rem;">Organization Role</label>
+                    <input type="text" value="{{ current_user.role.name }}" readOnly 
+                        style="width: 100%; padding: 0.8rem; border-radius: 10px; border: 1px solid #e2e8f0; background: #f8fafc; outline: none;">
+                </div>
+                
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #e2e8f0;">
+                    Note: Profile editing is currently disabled. Contact your administrator to update your details.
+                </p>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

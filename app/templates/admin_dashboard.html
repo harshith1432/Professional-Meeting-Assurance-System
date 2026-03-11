@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - CommitSync{% endblock %}
+
+{% block content %}
+<div class="animate-fade-in">
+    <div class="top-bar">
+        <div>
+            <h1 style="font-weight: 800; font-size: 1.8rem;">Admin Control Center</h1>
+            <p style="color: var(--text-muted);">Platform-wide meeting and user oversight</p>
+        </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+        <div class="glass card">
+            <p style="color: var(--text-muted); font-size: 0.9rem; font-weight: 600;">Total Users</p>
+            <h3 style="font-size: 1.8rem; font-weight: 800;">{{ users_count }}</h3>
+        </div>
+        <div class="glass card">
+            <p style="color: var(--text-muted); font-size: 0.9rem; font-weight: 600;">System Meetings</p>
+            <h3 style="font-size: 1.8rem; font-weight: 800;">{{ meetings_count }}</h3>
+        </div>
+    </div>
+
+    <div class="glass card">
+        <h3 style="margin-bottom: 1.5rem; font-weight: 700;">Recent Global Activity</h3>
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="border-bottom: 1px solid #e2e8f0; color: var(--text-muted); font-size: 0.85rem; text-align: left;">
+                    <th style="padding: 12px;">MEETING</th>
+                    <th style="padding: 12px;">ORGANIZER</th>
+                    <th style="padding: 12px;">DATE</th>
+                    <th style="padding: 12px;">STATUS</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for meeting in recent_meetings %}
+                <tr style="border-bottom: 1px solid #f1f5f9;">
+                    <td style="padding: 12px; font-weight: 600;">{{ meeting.title }}</td>
+                    <td style="padding: 12px;">{{ meeting.organizer.username }}</td>
+                    <td style="padding: 12px;">{{ meeting.date_time.strftime('%Y-%m-%d %H:%M') }}</td>
+                    <td style="padding: 12px;">{{ meeting.status }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

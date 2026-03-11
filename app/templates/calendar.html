@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Calendar - CommitSync{% endblock %}
+
+{% block extra_head %}
+<!-- FullCalendar -->
+<script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js'></script>
+{% endblock %}
+
+{% block content %}
+<div class="animate-fade-in">
+    <div class="top-bar">
+        <div>
+            <h1 style="font-weight: 800; font-size: 1.8rem;">Commitment Calendar</h1>
+            <p style="color: var(--text-muted);">View and manage your schedule visually</p>
+        </div>
+    </div>
+
+    <div class="glass card">
+        <div id='calendar'></div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var calendarEl = document.getElementById('calendar');
+    var calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        headerToolbar: {
+            left: 'prev,next today',
+            center: 'title',
+            right: 'dayGridMonth,timeGridWeek,timeGridDay'
+        },
+        themeSystem: 'standard',
+        events: '/api/meetings/list',
+        eventClick: function(info) {
+            // Handle event click to show details
+            alert('Meeting: ' + info.event.title + '\nStatus: ' + info.event.extendedProps.status);
+        },
+        eventReceive: function(info) {
+             // Handle drag & drop logic
+        }
+    });
+    calendar.render();
+});
+</script>
+
+<style>
+    .fc { font-family: inherit; }
+    .fc .fc-button-primary { background-color: var(--primary-color); border-color: var(--primary-color); }
+    .fc .fc-button-primary:hover { background-color: var(--primary-hover); border-color: var(--primary-hover); }
+    .fc .fc-button-active { background-color: var(--primary-hover) !important; border-color: var(--primary-hover) !important; }
+    .fc-event { cursor: pointer; border-radius: 4px; padding: 2px 4px; }
+</style>
+{% endblock %}

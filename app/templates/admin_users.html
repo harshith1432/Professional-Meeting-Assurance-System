@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Users - CommitSync{% endblock %}
+
+{% block content %}
+<div class="animate-fade-in">
+    <div class="top-bar">
+        <div>
+            <h1 style="font-weight: 800; font-size: 1.8rem;">User Management</h1>
+            <p style="color: var(--text-muted);">Manage system operators and permissions</p>
+        </div>
+    </div>
+
+    <div class="glass card">
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="border-bottom: 1px solid #e2e8f0; color: var(--text-muted); font-size: 0.85rem; text-align: left;">
+                    <th style="padding: 12px;">USERNAME</th>
+                    <th style="padding: 12px;">EMAIL</th>
+                    <th style="padding: 12px;">ROLE</th>
+                    <th style="padding: 12px;">ACTIONS</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr style="border-bottom: 1px solid #f1f5f9;">
+                    <td style="padding: 12px; font-weight: 600;">{{ user.username }}</td>
+                    <td style="padding: 12px;">{{ user.email }}</td>
+                    <td style="padding: 12px;">
+                        <span style="padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; 
+                            {% if user.role.name == 'Admin' %} background: #ede9fe; color: #5b21b6; {% else %} background: #f1f5f9; color: #475569; {% endif %}">
+                            {{ user.role.name }}
+                        </span>
+                    </td>
+                    <td style="padding: 12px;">
+                        <button class="btn" style="padding: 4px; color: var(--text-muted);"><i data-feather="edit-2"></i></button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

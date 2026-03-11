@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Notification Center - CommitSync{% endblock %}
+
+{% block content %}
+<div class="animate-fade-in">
+    <div class="top-bar">
+        <div>
+            <h1 style="font-weight: 800; font-size: 1.8rem;">Notification Center</h1>
+            <p style="color: var(--text-muted);">Real-time alerts and communication logs</p>
+        </div>
+    </div>
+
+    <div class="glass card">
+        <h3 style="margin-bottom: 1.5rem; font-weight: 700;">Recent Alerts</h3>
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+            {% for notif in notifications %}
+            <div style="padding: 1rem; border-radius: 12px; background: #f8fafc; border-left: 4px solid {% if notif.type == 'Email' %}#3b82f6{% elif notif.type == 'SMS' %}#10b981{% else %}#f59e0b{% endif %};">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                    <span style="font-weight: 700; font-size: 0.85rem; color: var(--text-main);">
+                        <i data-feather="{% if notif.type == 'Email' %}mail{% elif notif.type == 'SMS' %}message-square{% else %}message-circle{% endif %}" style="width: 14px; height: 14px; margin-right: 5px; vertical-align: middle;"></i>
+                        {{ notif.type }} Notification
+                    </span>
+                    <span style="font-size: 0.75rem; color: var(--text-muted);">{{ notif.scheduled_time.strftime('%Y-%m-%d %H:%M') }}</span>
+                </div>
+                <p style="font-size: 0.9rem; color: #475569;">{{ notif.content }}</p>
+                <div style="margin-top: 0.5rem; font-size: 0.75rem; font-weight: 600; color: var(--success);">
+                    Status: {{ notif.status }}
+                </div>
+            </div>
+            {% else %}
+            <div style="padding: 40px; text-align: center; color: var(--text-muted);">
+                No notifications logged yet.
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

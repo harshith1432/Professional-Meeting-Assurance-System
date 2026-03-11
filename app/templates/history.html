@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Audit Logs - CommitSync{% endblock %}
+
+{% block content %}
+<div class="animate-fade-in">
+    <div class="top-bar">
+        <div>
+            <h1 style="font-weight: 800; font-size: 1.8rem;">Meeting History & Logs</h1>
+            <p style="color: var(--text-muted);">Trace all past interactions and changes</p>
+        </div>
+    </div>
+
+    <div class="glass card">
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="border-bottom: 1px solid #e2e8f0; color: var(--text-muted); font-size: 0.85rem; text-align: left;">
+                        <th style="padding: 12px;">ID</th>
+                        <th style="padding: 12px;">TITLE</th>
+                        <th style="padding: 12px;">PARTICIPANT</th>
+                        <th style="padding: 12px;">COMPLETED ON</th>
+                        <th style="padding: 12px;">STATUS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for meeting in meetings %}
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 16px;">#{{ meeting.id }}</td>
+                        <td style="padding: 16px; font-weight: 600;">{{ meeting.title }}</td>
+                        <td style="padding: 16px;">{{ meeting.participant_name }}</td>
+                        <td style="padding: 16px;">{{ meeting.date_time.strftime('%Y-%m-%d') }}</td>
+                        <td style="padding: 16px;">{{ meeting.status }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

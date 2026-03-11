@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CommitSync - Meeting Assurance{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    {% if current_user.is_authenticated %}
+    <div class="sidebar">
+        <div class="sidebar-brand">
+            <i data-feather="refresh-cw"></i> CommitSync
+        </div>
+        <ul class="nav-links">
+            <li class="nav-item">
+                <a href="{{ url_for('main.dashboard') }}" class="nav-link {% if request.endpoint == 'main.dashboard' %}active{% endif %}">
+                    <i data-feather="grid"></i> Dashboard
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ url_for('main.calendar') }}" class="nav-link {% if request.endpoint == 'main.calendar' %}active{% endif %}">
+                    <i data-feather="calendar"></i> Calendar
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ url_for('main.history') }}" class="nav-link {% if request.endpoint == 'main.history' %}active{% endif %}">
+                    <i data-feather="clock"></i> History
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ url_for('main.profile') }}" class="nav-link {% if request.endpoint == 'main.profile' %}active{% endif %}">
+                    <i data-feather="user"></i> Profile
+                </a>
+            </li>
+            {% if current_user.role.name == 'Admin' %}
+            <li class="nav-item" style="margin-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem;">
+                <a href="{{ url_for('admin.dashboard') }}" class="nav-link {% if 'admin' in request.endpoint %}active{% endif %}">
+                    <i data-feather="shield"></i> Admin Panel
+                </a>
+            </li>
+            {% endif %}
+            <li class="nav-item" style="margin-top: auto; padding-top: 2rem;">
+                <a href="{{ url_for('auth.logout') }}" class="nav-link">
+                    <i data-feather="log-out"></i> Logout
+                </a>
+            </li>
+        </ul>
+    </div>
+    {% endif %}
+
+    <main class="{% if current_user.is_authenticated %}main-content{% endif %}">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} animate-fade-in">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <script>
+        feather.replace();
+    </script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - CommitSync{% endblock %}
+
+{% block content %}
+<div class="animate-fade-in">
+    <div class="top-bar">
+        <div>
+            <h1 style="font-weight: 800; font-size: 1.8rem;">Dashboard</h1>
+            <p style="color: var(--text-muted);">Welcome back, {{ current_user.username }}</p>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('meetingModal')">
+            <i data-feather="plus"></i> New Meeting
+        </button>
+    </div>
+
+    <!-- Stats Row -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+        <div class="glass card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; font-weight: 600;">Total Meetings</p>
+                    <h3 style="font-size: 1.8rem; font-weight: 800;">{{ meetings|length }}</h3>
+                </div>
+                <div style="padding: 12px; background: rgba(79, 70, 229, 0.1); color: var(--primary-color); border-radius: 12px;">
+                    <i data-feather="calendar"></i>
+                </div>
+            </div>
+        </div>
+        <div class="glass card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; font-weight: 600;">Completed</p>
+                    <h3 style="font-size: 1.8rem; font-weight: 800;">{{ meetings|selectattr('status', 'equalto', 'Completed')|list|length }}</h3>
+                </div>
+                <div style="padding: 12px; background: rgba(16, 185, 129, 0.1); color: var(--success); border-radius: 12px;">
+                    <i data-feather="check-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="glass card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; font-weight: 600;">Rescheduled</p>
+                    <h3 style="font-size: 1.8rem; font-weight: 800;">{{ meetings|selectattr('status', 'equalto', 'Rescheduled')|list|length }}</h3>
+                </div>
+                <div style="padding: 12px; background: rgba(245, 158, 11, 0.1); color: var(--warning); border-radius: 12px;">
+                    <i data-feather="refresh-cw"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Meetings List -->
+    <div class="glass card">
+        <h3 style="margin-bottom: 1.5rem; font-weight: 700;">Upcoming Commitments</h3>
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                <thead>
+                    <tr style="border-bottom: 1px solid #e2e8f0; color: var(--text-muted); font-size: 0.85rem;">
+                        <th style="padding: 12px;">MEETING</th>
+                        <th style="padding: 12px;">PARTICIPANT</th>
+                        <th style="padding: 12px;">DATE & TIME</th>
+                        <th style="padding: 12px;">STATUS</th>
+                        <th style="padding: 12px;">PRIORITY</th>
+                        <th style="padding: 12px;">ACTIONS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for meeting in meetings %}
+                    <tr style="border-bottom: 1px solid #f1f5f9; transition: background 0.2s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='transparent'">
+                        <td style="padding: 16px; font-weight: 600;">{{ meeting.title }}</td>
+                        <td style="padding: 16px;">
+                            <div style="font-weight: 500;">{{ meeting.participant_name }}</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">{{ meeting.email }}</div>
+                        </td>
+                        <td style="padding: 16px;">{{ meeting.date_time.strftime('%b %d, %H:%M') }}</td>
+                        <td style="padding: 16px;">
+                            <span class="status-badge status-{{ meeting.status|lower }}" 
+                                style="padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; 
+                                {% if meeting.status == 'Scheduled' %} background: #dbeafe; color: #1e40af; {% elif meeting.status == 'Completed' %} background: #dcfce7; color: #166534; {% elif meeting.status == 'Rescheduled' %} background: #fef3c7; color: #92400e; {% else %} background: #f1f5f9; color: #475569; {% endif %}">
+                                {{ meeting.status }}
+                            </span>
+                        </td>
+                        <td style="padding: 16px;">
+                            <span style="display: flex; align-items: center; gap: 5px; font-size: 0.85rem;">
+                                <span style="width: 8px; height: 8px; border-radius: 50%; {% if meeting.priority == 'High' %} background: var(--danger); {% elif meeting.priority == 'Medium' %} background: var(--warning); {% else %} background: var(--success); {% endif %}"></span>
+                                {{ meeting.priority }}
+                            </span>
+                        </td>
+                        <td style="padding: 16px;">
+                            <button class="btn" onclick="updateStatus({{ meeting.id }}, 'Completed')" title="Complete" style="padding: 6px; color: var(--success);"><i data-feather="check"></i></button>
+                            <button class="btn" onclick="openRescheduleModal({{ meeting.id }})" title="Reschedule" style="padding: 6px; color: var(--warning);"><i data-feather="refresh-cw"></i></button>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" style="padding: 40px; text-align: center; color: var(--text-muted);">
+                            No meetings found. Start by scheduling one!
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Meeting Modal -->
+<div id="meetingModal" class="modal" style="display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px);">
+    <div class="glass animate-fade-in" style="background: white; margin: 5% auto; padding: 2.5rem; width: 90%; max-width: 600px; max-height: 85vh; overflow-y: auto;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h2 style="font-weight: 800;">Schedule Commitment</h2>
+            <button onclick="closeModal('meetingModal')" style="background: none; border: none; cursor: pointer; color: var(--text-muted);"><i data-feather="x"></i></button>
+        </div>
+        
+        <form action="{{ url_for('meetings.create_meeting') }}" method="POST">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                <div style="margin-bottom: 1.2rem; grid-column: span 2;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.9rem;">Meeting Title</label>
+                    <input type="text" name="title" required placeholder="Project Sync, Interview, etc."
+                        style="width: 100%; padding: 0.8rem; border-radius: 10px; border: 1px solid #e2e8f0; outline: none;">
+                </div>
+                
+                <div style="margin-bottom: 1.2rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.9rem;">Participant Name</label>
+                    <input type="text" name="participant_name" required
+                        style="width: 100%; padding: 0.8rem; border-radius: 10px; border: 1px solid #e2e8f0; outline: none;">
+                </div>
+
+                <div style="margin-bottom: 1.2rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.9rem;">Participant Email</label>
+                    <input type="email" name="email" required
+                        style="width: 100%; padding: 0.8rem; border-radius: 10px; border: 1px solid #e2e8f0; outline: none;">
+                </div>
+
+                <div style="margin-bottom: 1.2rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.9rem;">Date & Time</label>
+                    <input type="datetime-local" name="date_time" required
+                        style="width: 100%; padding: 0.8rem; border-radius: 10px; border: 1px solid #e2e8f0; outline: none;">
+                </div>
+
+                <div style="margin-bottom: 1.2rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.9rem;">Priority</label>
+                    <select name="priority" style="width: 100%; padding: 0.8rem; border-radius: 10px; border: 1px solid #e2e8f0; outline: none;">
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+
+                <div style="margin-bottom: 1.2rem; grid-column: span 2;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.9rem;">Purpose / Notes</label>
+                    <textarea name="purpose" rows="3" style="width: 100%; padding: 0.8rem; border-radius: 10px; border: 1px solid #e2e8f0; outline: none;"></textarea>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 1rem; margin-top: 1rem;">Schedule Meeting</button>
+        </form>
+    </div>
+</div>
+
+<script>
+function openModal(id) {
+    document.getElementById(id).style.display = 'block';
+    feather.replace();
+}
+
+function closeModal(id) {
+    document.getElementById(id).style.display = 'none';
+}
+
+function updateStatus(id, status) {
+    fetch(`/api/meetings/${id}/status`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: status })
+    }).then(() => window.location.reload());
+}
+</script>
+{% endblock %}
