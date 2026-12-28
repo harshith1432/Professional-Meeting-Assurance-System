@@ -1,5 +1,7 @@
 # CommitSync 🚀
 
+[![CI](https://github.com/harshith1432/Professional-Meeting-Assurance-System/actions/workflows/ci.yml/badge.svg)](https://github.com/harshith1432/Professional-Meeting-Assurance-System/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) ![Python](https://img.shields.io/badge/python-3.12-blue.svg)
+
 **CommitSync** is a premium, Professional Meeting Assurance and Commitment Management System designed to eliminate wasted time due to missed or delayed meetings. Unlike traditional scheduling tools, CommitSync focuses on **Accountability**, **Verification**, and **Smart Rescheduling**.
 
 ![Dashboard Display](https://img.shields.io/badge/UI-Glassmorphism-blueviolet)
